@@ -1,0 +1,109 @@
+/* Login.css - glassmorphism login styles inspired by provided mock */
+:root{
+  --bg-1: #071029;
+  --bg-2: #0b1b2a;
+  --glass-bg: rgba(255,255,255,0.03);
+  --glass-border: rgba(255,255,255,0.06);
+  --muted: rgba(255,255,255,0.6);
+  --accent: #4f46e5;
+  --accent-2: #7bdff6;
+}
+
+.login-page{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(ellipse at 10% 10%, rgba(79,70,229,0.12) 0%, transparent 15%), linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  padding: 48px 24px;
+}
+
+.login-backdrop{
+  position: absolute;
+  inset:0;
+  background: radial-gradient(circle at 50% 10%, rgba(255,255,255,0.02), transparent 20%);
+  pointer-events:none;
+}
+
+.glass-card{
+  width: 420px;
+  max-width: calc(100% - 48px);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(3,7,18,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  position: relative;
+  z-index: 2;
+}
+
+.glass-inner{
+  padding: 28px 28px 24px 28px;
+}
+
+.brand-row{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.brand-badge{width:48px;height:48px;flex:0 0 48px;border-radius:12px;overflow:hidden}
+.brand-text h2{margin:0;color:#eaf2ff;font-size:20px;font-weight:600}
+.brand-text .muted{margin:0;color:var(--muted);font-size:13px}
+
+.login-card-form{display:flex;flex-direction:column;gap:12px}
+.form-label{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}
+.input{margin-top:8px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:#fff;outline:none}
+.input::placeholder{color:rgba(255,255,255,0.35)}
+
+.input-with-action{position:relative;display:flex}
+.input-with-action .input{flex:1;border-top-right-radius:12px;border-bottom-right-radius:12px}
+.action-btn{position:absolute;right:6px;top:6px;bottom:6px;width:46px;border-radius:10px;background:linear-gradient(180deg,var(--accent),#2563eb);border:none;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+.action-btn svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4))}
+
+.row-between{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.remember{color:var(--muted);font-size:13px}
+.link-btn{background:none;border:none;color:var(--accent-2);cursor:pointer;padding:4px 6px;font-weight:600}
+.link-btn.small{font-size:13px}
+
+.or-sep{display:flex;align-items:center;gap:12px;margin:8px 0}
+.or-sep::before,.or-sep::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.04)}
+.or-sep span{color:var(--muted);font-size:12px;padding:4px 6px}
+
+.socials{display:flex;flex-direction:column;gap:10px}
+.social-btn{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:#fff;cursor:pointer}
+.social-btn .cta{opacity:0.9}
+.social-btn.google{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.social-btn.github{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+
+.form-foot{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:6px}
+.primary{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#041029;padding:12px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+.muted{color:var(--muted)}
+.small-hint{font-size:13px;margin:0;padding-top:4px}
+.error{color:#ff7a7a;background:rgba(255,122,122,0.06);padding:8px;border-radius:8px;margin:0}
+
+/* Mobile-specific rules to make the login more usable on small screens */
+@media (max-width:640px){
+  .login-page{padding:28px 12px}
+  .login-backdrop{display:none}
+  .glass-card{width:100%;max-width:720px;border-radius:14px;margin:0 auto}
+  .glass-inner{padding:20px}
+  .brand-row{gap:12px}
+  .brand-badge{width:44px;height:44px}
+  .brand-text h2{font-size:18px}
+  .brand-text .muted{font-size:12px}
+
+  .input{padding:14px 16px;border-radius:12px;font-size:15px}
+  .action-btn{right:8px;top:8px;bottom:8px;width:48px;border-radius:12px}
+
+  .socials{gap:8px}
+  .social-btn{padding:12px 14px;font-size:15px;border-radius:12px}
+
+  .primary{padding:14px;border-radius:12px}
+
+  /* Stack brand row vertically for very narrow screens */
+  @media (max-width:420px){
+    .brand-row{flex-direction:column;align-items:flex-start}
+    .brand-badge{width:40px;height:40px}
+    .brand-text h2{font-size:17px}
+    .glass-inner{padding:16px}
+    .input{padding:12px}
+    .action-btn{width:44px}
+    .primary{font-size:15px}
+  }
+}

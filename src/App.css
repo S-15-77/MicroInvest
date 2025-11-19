@@ -307,3 +307,50 @@
   border-radius: 999px;
   cursor: pointer;
 }
+
+/* Mobile / small-screen adjustments for the whole app */
+@media (max-width: 720px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .app-root { padding: 1rem; }
+
+  .app-container { padding: 0 12px; }
+
+  .app-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .header-actions { width: 100%; display:flex; justify-content:flex-end }
+
+  .login-container,
+  .dashboard { padding: 1rem; border-radius: 14px; }
+
+  .login-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+  .login-form label input { width: 100%; }
+
+  .login-hero { gap: 0.6rem }
+
+  .balance-amount { font-size: 1.5rem; }
+
+  .featured-stocks .stock-list { flex-direction: column; }
+
+  .stock-card { flex: 1 1 100%; min-width: auto; }
+
+  .transactions-table th, .transactions-table td { padding: 0.5rem 0.4rem; font-size: 0.85rem }
+
+  .send-money-form .form-row { flex-direction: column }
+
+  .invest-buttons { flex-direction: column }
+
+  .invest-buttons button { width: 100%; }
+
+  .login-form button, .dashboard-header button { padding: 0.9rem; width: auto; }
+}
+
+@media (max-width: 420px) {
+  .app { padding: 0.6rem }
+  .login-container, .dashboard { padding: 0.8rem }
+  .app-header { align-items: flex-start }
+  .login-form input { padding: 0.7rem }
+  .primary, .login-form button { padding: 12px }
+}

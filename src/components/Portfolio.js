@@ -5,6 +5,7 @@ import {
   deleteInvestment,
   updateBalance,
   addTransaction,
+  addInvestment,
 } from "../services/bankService";
 import { subscribe, getAllPrices, getPriceHistory } from "../services/priceService";
 import { STOCKS } from "../data/stock";
@@ -180,7 +181,76 @@ function Portfolio({ user, setUser, setView }) {
                     </div>
                   ) : (
                     <div className="wait-actions">
-                      <button className="buy-btn">Buy</button>
+                      <button className="buy-btn" disabled={processing} onClick={async () => {
+                        // small helper to prompt and sanitize numeric input
+                        const promptAmount = () => {
+                          const raw = window.prompt(`Enter amount to spend on ${symbol} (available: $${user.balance.toFixed(2)})`, "");
+                          if (raw === null) return null;
+                          // remove currency symbols, commas and whitespace
+                          const cleaned = String(raw).replace(/[^0-9.\-]/g, "").trim();
+                          const val = parseFloat(cleaned);
+                          return Number.isFinite(val) ? val : NaN;
+                        };
+
+                        try {
+                          setError("");
+                          const inputVal = promptAmount();
+                          if (inputVal === null) return; // user cancelled
+                          const amt = inputVal;
+                          if (!Number.isFinite(amt) || amt <= 0) {
+                            setError("Please enter a valid numeric amount to buy.");
+                            return;
+                          }
+                          if (amt > user.balance) {
+                            setError("Insufficient funds for this purchase.");
+                            return;
+                          }
+                          if (!Number.isFinite(current) || current <= 0) {
+                            setError("Current price is unavailable. Try again later.");
+                            return;
+                          }
+
+                          setProcessing(true);
+
+                          const units = +(amt / current).toFixed(6);
+                          if (!Number.isFinite(units) || units <= 0) {
+                            setError("Entered amount is too small to buy fractional units at current price.");
+                            return;
+                          }
+
+                          // create investment
+                          await addInvestment({
+                            userCardNumber: user.cardNumber,
+                            stockSymbol: symbol,
+                            stockName: name,
+                            investedAmount: amt,
+                            unitsBought: units,
+                            priceAtBuy: current,
+                          });
+
+                          // deduct balance
+                          const newBalance = +(user.balance - amt).toFixed(2);
+                          await updateBalance(user.cardNumber, newBalance);
+
+                          // add transaction record
+                          await addTransaction({
+                            userCardNumber: user.cardNumber,
+                            to: `Stock Purchase ${symbol}`,
+                            amountSent: amt,
+                            roundupAmount: 0,
+                          });
+
+                          // refresh investments
+                          const inv = await getInvestments(user.cardNumber);
+                          setInvestments(inv);
+                          setUser((prev) => ({ ...prev, balance: newBalance }));
+                        } catch (err) {
+                          console.error(err);
+                          setError("Could not complete purchase. Check console for details.");
+                        } finally {
+                          setProcessing(false);
+                        }
+                      }}>Buy</button>
                     </div>
                   )}
                 </div>

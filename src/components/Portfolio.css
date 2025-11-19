@@ -125,3 +125,27 @@
 
 .pct-change { margin-left: 8px; font-size: 11px; color: rgba(230,224,240,0.6); }
 
+/* Mobile responsiveness for portfolio */
+@media (max-width: 900px) {
+  .portfolio-page { padding: 0.8rem }
+  .portfolio-header { flex-direction: column; align-items: flex-start; gap: 8px }
+  .portfolio-controls { flex-direction: column; align-items: stretch }
+  .search input { min-width: 100%; }
+  .tabs { flex-wrap: wrap }
+  .stock-table { overflow-x: auto }
+  .table-header { grid-template-columns: 56px 1fr 140px 110px 110px 110px; padding: 10px }
+  .table-row { grid-template-columns: 56px 1fr 140px 110px 110px 110px; padding: 10px }
+  .table-row .col-value, .table-row .col-balance { font-size: 0.92rem }
+  .buy-btn, .sell-btn { padding: 8px 10px }
+}
+
+@media (max-width: 480px) {
+  .portfolio-page { padding: 0.6rem }
+  .table-header { display: none }
+  .table-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px }
+  .table-row .col { width: 100% }
+  .stock-meta { flex-direction: row; justify-content: space-between; width:100% }
+  .values { align-items: flex-start }
+  .buy-btn, .sell-btn { width: 100% }
+}
+
